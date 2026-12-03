@@ -1,9 +1,9 @@
-package yourproject.view;
+package OpComEquipmentCheckout.view;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import yourproject.model.Equipment;
+import OpComEquipmentCheckout.model.Equipment;
 
 /**
  * The ItemView class represents the graphical user interface (GUI)

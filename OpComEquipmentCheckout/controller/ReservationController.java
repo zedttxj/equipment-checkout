@@ -1,10 +1,10 @@
-package yourproject.controller;
+package OpComEquipmentCheckout.controller;
 
-import yourproject.view.ReservationView;
-import yourproject.view.ReservationTableModel;
-import yourproject.model.ItemRepository;
-import yourproject.model.Equipment;
-import yourproject.model.Reservation;
+import OpComEquipmentCheckout.view.ReservationView;
+import OpComEquipmentCheckout.view.ReservationTableModel;
+import OpComEquipmentCheckout.model.ItemRepository;
+import OpComEquipmentCheckout.model.Equipment;
+import OpComEquipmentCheckout.model.Reservation;
 import javax.swing.JOptionPane;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;

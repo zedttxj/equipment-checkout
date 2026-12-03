@@ -1,4 +1,4 @@
-package yourproject.view;
+package OpComEquipmentCheckout.view;
 
 import javax.swing.*;
 import java.awt.*;
@@ -7,7 +7,7 @@ import java.awt.event.MouseEvent;
 import java.util.*;
 import java.util.List;
 import java.util.function.Consumer;
-import yourproject.model.Reservation;
+import OpComEquipmentCheckout.model.Reservation;
 
 public class CustomTimelinePanel extends JPanel {
   private List<Reservation> reservations;

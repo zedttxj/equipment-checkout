@@ -1,11 +1,11 @@
-package yourproject.view;
+package OpComEquipmentCheckout.view;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import yourproject.model.Equipment;
-import yourproject.model.Reservation;
-import yourproject.view.CustomTimelinePanel;
+import OpComEquipmentCheckout.model.Equipment;
+import OpComEquipmentCheckout.model.Reservation;
+import OpComEquipmentCheckout.view.CustomTimelinePanel;
 
 public class ReservationView extends JFrame {
   private JTabbedPane tabbedPane;

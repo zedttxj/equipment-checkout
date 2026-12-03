@@ -1,8 +1,8 @@
-package yourproject.controller;
+package OpComEquipmentCheckout.controller;
 
-import yourproject.model.Equipment;
-import yourproject.model.ItemRepository;
-import yourproject.view.ItemView;
+import OpComEquipmentCheckout.model.Equipment;
+import OpComEquipmentCheckout.model.ItemRepository;
+import OpComEquipmentCheckout.view.ItemView;
 
 import javax.swing.*;
 import java.util.List;

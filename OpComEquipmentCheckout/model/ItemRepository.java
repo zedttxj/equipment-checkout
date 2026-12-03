@@ -3,13 +3,13 @@ package OpComEquipmentCheckout.model;
 import java.util.List;
 
 public interface ItemRepository {
-  List<Item> findAll();
+  List<Equipment> findAll();
 
-  List<Item> findAvailable();
+  List<Equipment> findAvailable();
 
-  Item findById(int id);
+  Equipment findById(int id);
 
-  Item save(Item item); // insert if id == 0, else update
+  Equipment save(Equipment item); // insert if id == 0, else update
 
   void deleteById(int id);
 

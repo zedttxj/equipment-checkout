@@ -1,8 +1,8 @@
-package yourproject.view;
+package OpComEquipmentCheckout.view;
 
 import javax.swing.table.AbstractTableModel;
 import java.util.List;
-import yourproject.model.Equipment;
+import OpComEquipmentCheckout.model.Equipment;
 
 public class AssetTableModel extends AbstractTableModel {
   private final String[] columnNames = { "ID", "Name", "Description" };
