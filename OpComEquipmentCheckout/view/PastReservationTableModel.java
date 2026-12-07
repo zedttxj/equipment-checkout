@@ -1,7 +1,7 @@
-package yourproject.view;
+package OpComEquipmentCheckout.view;
 
 import java.util.List;
-import yourproject.model.Reservation;
+import OpComEquipmentCheckout.model.Reservation;
 
 public class PastReservationTableModel extends ReservationTableModel {
   private final String[] columnNames = { "ID", "User ID", "Equipment ID", "Start Date", "End Date", "Type" };

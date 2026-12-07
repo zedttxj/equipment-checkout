@@ -1,8 +1,8 @@
-package yourproject.view;
+package OpComEquipmentCheckout.view;
 
 import javax.swing.table.AbstractTableModel;
 import java.util.List;
-import yourproject.model.Reservation;
+import OpComEquipmentCheckout.model.Reservation;
 
 public class ReservationTableModel extends AbstractTableModel {
   private final String[] columnNames = { "ID", "User ID", "Equipment ID", "Start Date", "Type" };

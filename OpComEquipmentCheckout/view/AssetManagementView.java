@@ -1,9 +1,9 @@
-package yourproject.view;
+package OpComEquipmentCheckout.view;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import yourproject.model.Equipment;
+import OpComEquipmentCheckout.model.Item;
 
 public class AssetManagementView extends JFrame {
   private JTextField searchField;
@@ -15,7 +15,7 @@ public class AssetManagementView extends JFrame {
   private JTable equipmentTable;
   private AssetTableModel tableModel;
 
-  public AssetManagementView(List<Equipment> initialData) {
+  public AssetManagementView(List<Item> initialData) {
     setTitle("Asset Management");
     setSize(900, 600);
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Essential rule (2.7)
@@ -25,7 +25,7 @@ public class AssetManagementView extends JFrame {
 
     // 1. Top Header & Back Button Panel
     JPanel topPanel = new JPanel(new BorderLayout());
-    JLabel titleLabel = new JLabel("Asset Management");
+    JLabel titleLabel = new JLabel("  Asset Management");
     titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
 
     JButton backButton = new JButton("Back to Administrative Home");
