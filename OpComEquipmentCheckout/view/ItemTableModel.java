@@ -2,13 +2,13 @@ package OpComEquipmentCheckout.view;
 
 import javax.swing.table.AbstractTableModel;
 import java.util.List;
-import OpComEquipmentCheckout.model.Equipment;
+import OpComEquipmentCheckout.model.Item;
 
 public class ItemTableModel extends AbstractTableModel {
   private final String[] columnNames = { "ID", "Name", "Description" };
-  private List<Equipment> items;
+  private List<Item> items;
 
-  public ItemTableModel(List<Equipment> items) {
+  public ItemTableModel(List<Item> items) {
     this.items = items;
   }
 
@@ -29,7 +29,7 @@ public class ItemTableModel extends AbstractTableModel {
 
   @Override
   public Object getValueAt(int rowIndex, int columnIndex) {
-    Equipment eq = items.get(rowIndex);
+    Item eq = items.get(rowIndex);
     return switch (columnIndex) {
       case 0 -> eq.getId();
       case 1 -> eq.getName();
@@ -38,7 +38,7 @@ public class ItemTableModel extends AbstractTableModel {
     };
   }
 
-  public void updateData(List<Equipment> newItems) {
+  public void updateData(List<Item> newItems) {
     this.items = newItems;
     fireTableDataChanged();
   }

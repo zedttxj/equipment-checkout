@@ -3,7 +3,7 @@ package OpComEquipmentCheckout.view;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import OpComEquipmentCheckout.model.Equipment;
+import OpComEquipmentCheckout.model.Item;
 
 /**
  * The ItemView class represents the graphical user interface (GUI)
@@ -31,7 +31,7 @@ public class ItemView extends JFrame {
    * @param initialItems the initial list of Equipment items to display in the
    *                     table
    */
-  public ItemView(List<Equipment> initialItems) {
+  public ItemView(List<Item> initialItems) {
     setTitle("Lab Equipment Checkout");
     setSize(700, 500);
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

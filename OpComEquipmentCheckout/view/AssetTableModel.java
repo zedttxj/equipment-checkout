@@ -2,17 +2,17 @@ package OpComEquipmentCheckout.view;
 
 import javax.swing.table.AbstractTableModel;
 import java.util.List;
-import OpComEquipmentCheckout.model.Equipment;
+import OpComEquipmentCheckout.model.Item;
 
 public class AssetTableModel extends AbstractTableModel {
   private final String[] columnNames = { "ID", "Name", "Description" };
-  private List<Equipment> data;
+  private List<Item> data;
 
-  public AssetTableModel(List<Equipment> data) {
+  public AssetTableModel(List<Item> data) {
     this.data = data;
   }
 
-  public Equipment getEquipmentAt(int row) {
+  public Item getEquipmentAt(int row) {
     return data.get(row);
   }
 
@@ -33,7 +33,7 @@ public class AssetTableModel extends AbstractTableModel {
 
   @Override
   public Object getValueAt(int rowIndex, int columnIndex) {
-    Equipment eq = data.get(rowIndex);
+    Item eq = data.get(rowIndex);
     switch (columnIndex) {
       case 0:
         return eq.getId();
@@ -48,7 +48,7 @@ public class AssetTableModel extends AbstractTableModel {
 
   // Call this method to update the view state when data changes (equivalent to
   // mutate() in SWR)
-  public void updateData(List<Equipment> newData) {
+  public void updateData(List<Item> newData) {
     this.data = newData;
     fireTableDataChanged();
   }

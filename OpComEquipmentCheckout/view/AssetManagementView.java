@@ -3,7 +3,7 @@ package OpComEquipmentCheckout.view;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import OpComEquipmentCheckout.model.Equipment;
+import OpComEquipmentCheckout.model.Item;
 
 public class AssetManagementView extends JFrame {
   private JTextField searchField;
@@ -15,7 +15,7 @@ public class AssetManagementView extends JFrame {
   private JTable equipmentTable;
   private AssetTableModel tableModel;
 
-  public AssetManagementView(List<Equipment> initialData) {
+  public AssetManagementView(List<Item> initialData) {
     setTitle("Asset Management");
     setSize(900, 600);
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Essential rule (2.7)

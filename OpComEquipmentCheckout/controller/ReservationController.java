@@ -3,7 +3,7 @@ package OpComEquipmentCheckout.controller;
 import OpComEquipmentCheckout.view.ReservationView;
 import OpComEquipmentCheckout.view.ReservationTableModel;
 import OpComEquipmentCheckout.model.ItemRepository;
-import OpComEquipmentCheckout.model.Equipment;
+import OpComEquipmentCheckout.model.Item;
 import OpComEquipmentCheckout.model.Reservation;
 import javax.swing.JOptionPane;
 import java.awt.event.ActionEvent;
@@ -29,7 +29,7 @@ public class ReservationController {
         int selectedRow = view.getAvailableTable().getSelectedRow();
         if (selectedRow >= 0) {
           int modelRow = view.getAvailableTable().convertRowIndexToModel(selectedRow);
-          Equipment selectedEquipment = view.getAvailableTableModel().getEquipmentAt(modelRow);
+          Item selectedEquipment = view.getAvailableTableModel().getEquipmentAt(modelRow);
 
           int generatedId = (int) (System.currentTimeMillis() % Integer.MAX_VALUE);
           Reservation newReservation = new Reservation(

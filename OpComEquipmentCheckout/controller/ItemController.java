@@ -1,6 +1,6 @@
 package OpComEquipmentCheckout.controller;
 
-import OpComEquipmentCheckout.model.Equipment;
+import OpComEquipmentCheckout.model.Item;
 import OpComEquipmentCheckout.model.ItemRepository;
 import OpComEquipmentCheckout.view.ItemView;
 
@@ -30,9 +30,9 @@ public class ItemController {
         int selectedRow = view.getTable().getSelectedRow();
         if (selectedRow != -1) {
           int modelRow = view.getTable().convertRowIndexToModel(selectedRow);
-          List<Equipment> items = repository.findAll();
+          List<Item> items = repository.findAll();
           if (modelRow < items.size()) {
-            Equipment eq = items.get(modelRow);
+            Item eq = items.get(modelRow);
             view.setNameInput(eq.getName());
             view.setDescInput(eq.getDescription());
           }
@@ -46,7 +46,7 @@ public class ItemController {
         String name = view.getNameInput();
         String desc = view.getDescInput();
 
-        Equipment eq = new Equipment(0, name, desc);
+        Item eq = new Item(0, name, desc);
         repository.save(eq);
 
         refreshTable();
@@ -66,8 +66,8 @@ public class ItemController {
       }
       try {
         int modelRow = view.getTable().convertRowIndexToModel(selectedRow);
-        List<Equipment> items = repository.findAll();
-        Equipment eq = items.get(modelRow);
+        List<Item> items = repository.findAll();
+        Item eq = items.get(modelRow);
 
         eq.setName(view.getNameInput());
         eq.setDescription(view.getDescInput());
@@ -89,8 +89,8 @@ public class ItemController {
         return;
       }
       int modelRow = view.getTable().convertRowIndexToModel(selectedRow);
-      List<Equipment> items = repository.findAll();
-      Equipment eq = items.get(modelRow);
+      List<Item> items = repository.findAll();
+      Item eq = items.get(modelRow);
 
       int confirm = JOptionPane.showConfirmDialog(view, "Are you sure you want to delete " + eq.getName() + "?",
           "Confirm Delete", JOptionPane.YES_NO_OPTION);

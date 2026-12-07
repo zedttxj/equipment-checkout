@@ -3,7 +3,7 @@ package OpComEquipmentCheckout.view;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import OpComEquipmentCheckout.model.Equipment;
+import OpComEquipmentCheckout.model.Item;
 import OpComEquipmentCheckout.model.Reservation;
 import OpComEquipmentCheckout.view.CustomTimelinePanel;
 
@@ -27,7 +27,7 @@ public class ReservationView extends JFrame {
   // Calendar Panel Components
   private CustomTimelinePanel timelinePanel;
 
-  public ReservationView(List<Equipment> availableEquipment, List<Reservation> activeReservations,
+  public ReservationView(List<Item> availableEquipment, List<Reservation> activeReservations,
       List<Reservation> pastReservations) {
     setTitle("Asset Reservation System");
     setSize(1000, 700);
@@ -146,7 +146,7 @@ public class ReservationView extends JFrame {
     return timelinePanel;
   }
 
-  public void refreshAvailableEquipment(List<Equipment> equipmentList) {
+  public void refreshAvailableEquipment(List<Item> equipmentList) {
     availableTableModel.updateData(equipmentList);
   }
 
