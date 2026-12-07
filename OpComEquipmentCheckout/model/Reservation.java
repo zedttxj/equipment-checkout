@@ -1,8 +1,10 @@
 package OpComEquipmentCheckout.model;
 
+import java.io.Serializable;
 import java.util.Date;
 
-public class Reservation {
+public class Reservation implements Serializable {
+  private static final long serialVersionUID = 1L;
   private int id;
   private int userId;
   private int equipmentId;
