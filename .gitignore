@@ -2,3 +2,5 @@
 yourproject/.env
 *.class
 qt-qml
+*.zip
+data/
