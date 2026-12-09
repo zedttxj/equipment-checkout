@@ -1,6 +1,14 @@
-# Equipment Checkout (OpCom) — Milestone 3
+# Equipment Checkout (OpCom) — Milestone 4
 
-A Java Swing desktop application for managing equipment and reserving it. It follows the MVC pattern and keeps all data in memory, so nothing is saved after you close the app.
+A Java Swing desktop application for managing equipment and reserving it. It follows the MVC pattern. **New in Milestone 4:** data is now saved to disk, so equipment and reservations survive restarts.
+
+## What's New in Milestone 4
+
+- **`PersistentItemRepository`** is now the repository `Main` uses. It saves equipment, reservations and the next ID counter to `data/equipment_store.dat` using Java serialization.
+- Saves are written to a temporary file and then moved into place (atomically where the file system supports it), which reduces the risk of a half-written data file.
+- `Item` and `Reservation` are now `Serializable`.
+- `InMemoryItemRepository` is still in the project and can be swapped back in `Main` (the lines are commented out).
+- `data/` and `*.zip` were added to `.gitignore`, so your data file is not committed.
 
 ## Features
 
@@ -24,7 +32,7 @@ The two windows are linked: when you add, delete or reserve an item in one windo
 
 ## Build and Run
 
-Run these from the **repository root**, the folder that contains `OpComEquipmentCheckout/`.
+Run these from the **repository root**, the folder that contains `OpComEquipmentCheckout/`. Run from the same folder each time, because the data file is stored relative to the working directory.
 
 **Compile**
 
@@ -46,16 +54,25 @@ java OpComEquipmentCheckout.Main
 
 Two windows open: Equipment Management and Asset Reservation System.
 
+## Data Storage
+
+- Data is stored in `data/equipment_store.dat`, relative to the folder you launch the app from. The `data/` folder is created on the first save.
+- On first launch (no file yet) the app starts empty.
+- To reset the app, close it and delete `data/equipment_store.dat`.
+- If the file is corrupted or in an unexpected format, the app throws an error on startup instead of silently discarding the data. Delete the file to start fresh.
+- Because the file uses Java serialization, changing the fields of `Item` or `Reservation` can make an existing data file unreadable.
+
 ## Project Structure
 
 ```
 OpComEquipmentCheckout/
 ├── Main.java                         # Entry point: creates the repo, views and controllers, and wires them together
 ├── model/
-│   ├── Item.java                     # Equipment (id, name, description) with name validation
-│   ├── Reservation.java              # Reservation (id, userId, equipmentId, start/end date, type, description)
+│   ├── Item.java                     # Equipment (id, name, description) with name validation; Serializable
+│   ├── Reservation.java              # Reservation (id, userId, equipmentId, start/end date, type, description); Serializable
 │   ├── ItemRepository.java           # Repository interface
-│   └── InMemoryItemRepository.java   # In-memory implementation (lists)
+│   ├── InMemoryItemRepository.java   # In-memory implementation (not persisted)
+│   └── PersistentItemRepository.java # File-backed implementation used by Main
 ├── view/
 │   ├── ItemView.java                 # Equipment CRUD window
 │   ├── ReservationView.java          # Tabbed reservation window
@@ -70,18 +87,19 @@ OpComEquipmentCheckout/
 
 ## Architecture
 
-- **Model**: `Item` and `Reservation` are plain data classes. Controllers and views depend on the `ItemRepository` interface, so the in-memory store can later be replaced with a database or file-backed implementation without changing them.
+- **Model**: `Item` and `Reservation` are plain data classes. Controllers and views depend on the `ItemRepository` interface, which is how the persistent and in-memory stores are interchangeable.
 - **View**: Swing `JFrame`s and table models. They hold no business logic.
 - **Controller**: Listens to view events, calls the repository and refreshes the views. `Main` connects the controllers through `setOnMutate(...)` callbacks. Each controller has an `isUpdating` guard flag so the two refreshing each other doesn't loop forever.
 
 ## Known Limitations
 
-- **No persistence.** All data is lost when the app closes, and the app starts empty.
+- **Returns may not be saved right away.** `ReservationController` marks a reservation as returned by setting its end date, but doesn't call the repository to save. The return is written to disk the next time anything else is saved (creating, editing or deleting equipment, or making a reservation). If you return an item and then close the app without doing any of those, the return is lost.
 - **Single hard-coded user.** Every reservation is created with `userId = 1`, with type `"Standard"` and the description `"Reserved via UI"`.
 - **Reservation IDs** are generated from the system clock, so they are not guaranteed to be unique.
-- **`AssetManagementView` / `AssetController` are not launched from `Main`.** The add handler in `AssetController` doesn't save anything yet (the `repository.save(...)` call is commented out), and the calendar view is a placeholder.
-- Reservations have no conflict checks or future-dated start times. Reserving simply marks an item as unavailable until it is returned.
+- **`AssetManagementView` / `AssetController` are not launched from `Main`.** The add handler in `AssetController` doesn't save anything yet, and the calendar view is a placeholder.
+- No conflict checks or future-dated reservations. Reserving simply marks an item as unavailable until it is returned.
+- The data file is not encrypted or versioned, and the app doesn't support multiple users or running multiple copies at once.
 
 ## Notes
 
-- The `.gitignore` excludes `.env` files and compiled `*.class` files.
+- The `.gitignore` excludes `.env` files, compiled `*.class` files, `*.zip` files and the `data/` folder.
